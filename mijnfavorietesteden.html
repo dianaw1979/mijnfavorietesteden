@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favoriete Europese Steden</title>
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        header, footer {
+            background-color: #0077b6;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px;
+            background-color: #0077b6;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #023e8a;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Mijn Favoriete Europese Steden</h1>
+    </header>
+
+    <main>
+        <form id="stedenForm">
+            <div>
+                <label for="stad1">Favoriete stad 1:</label>
+                <input type="text" id="stad1" name="stad1" placeholder="Bijv. Parijs" required>
+            </div>
+            <div>
+                <label for="stad2">Favoriete stad 2:</label>
+                <input type="text" id="stad2" name="stad2" placeholder="Bijv. Rome" required>
+            </div>
+            <div>
+                <label for="stad3">Favoriete stad 3:</label>
+                <input type="text" id="stad3" name="stad3" placeholder="Bijv. Barcelona" required>
+            </div>
+            <button type="submit">Toon mijn favoriete steden</button>
+        </form>
+    </main>
+
+    <footer>
+        &copy; 2026 Mijn Europese Steden
+    </footer>
+
+    <!-- jQuery Script -->
+    <script>
+        $(document).ready(function() {
+            $('#stedenForm').on('submit', function(e) {
+                e.preventDefault(); // voorkomt dat de pagina herlaadt
+                // Haal de waarden op
+                var stad1 = $('#stad1').val();
+                var stad2 = $('#stad2').val();
+                var stad3 = $('#stad3').val();
+
+                // Toon alert
+                alert("Mijn favoriete Europese steden zijn:\n1. " + stad1 + "\n2. " + stad2 + "\n3. " + stad3);
+            });
+        });
+    </script>
+</body>
+</html>
